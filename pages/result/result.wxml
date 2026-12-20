@@ -1,0 +1,51 @@
+<view class="page-container">
+  <view class="paw-bg">
+    <view class="float-deco result-deco-1">🎉</view>
+    <view class="float-deco result-deco-2">🐱</view>
+    <view class="float-deco result-deco-3">🐾</view>
+    <view class="float-deco result-deco-4">🐟</view>
+  </view>
+  <view class="card result-card">
+    <view class="title">游戏结束 🐾</view>
+    <view class="winner-announcement">
+      <text class="winner-cat">{{winner === 'civilians' ? '😺' : '😼'}}</text>
+      <view class="label">获胜方</view>
+      <view class="winner-name {{winner === 'civilians' ? 'text-green' : 'text-red'}}">
+        {{winner === 'civilians' ? '灵珠阵营' : '魔丸阵营'}}
+      </view>
+    </view>
+
+    <view class="section-title">全员一览</view>
+    <view class="player-list">
+      <block wx:for="{{players}}" wx:key="userId">
+        <view class="list-item">
+          <image class="player-avatar" src="{{item.avatarUrl}}" />
+          <view class="player-main">
+            <view class="player-name">{{item.nickName}}</view>
+            <view class="player-detail">
+              <text class="player-role {{item.role === 'spy' ? 'text-red' : 'text-green'}}">
+                {{item.role === 'spy' ? '魔丸' : '灵珠'}}
+              </text>
+              <text class="player-word">「{{item.word}}」</text>
+            </view>
+          </view>
+          <view class="player-status">
+            <text wx:if="{{!item.alive}}" class="status-tag dead">已出局</text>
+            <text wx:else class="status-tag alive">幸存</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="action-group">
+      <block wx:if="{{isOwner}}">
+        <button class="btn-primary" bindtap="onPlayAgain">再来一局</button>
+        <button class="btn-secondary" bindtap="onBackHome">返回大厅</button>
+      </block>
+      <block wx:else>
+        <view class="waiting-message">等待猫王开启下一局...</view>
+        <button class="btn-secondary" bindtap="onBackHome">返回大厅</button>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,156 @@
+/* 卡通猫咪风格 - 温暖明亮的猫咪主题 */
+page {
+  background: #fff7ea; /* 奶油气泡 */
+  background-image: 
+    radial-gradient(circle at 100% 100%, rgba(255, 169, 77, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 0% 0%, rgba(255, 107, 157, 0.10) 0%, transparent 42%);
+  color: #4a3b2f; /* 暖棕色文本 */
+  font-family: "PingFang SC", "STHeiti", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 圆润果冻感主按钮 */
+.btn-primary {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #ffa94d !important; /* 猫咪橙 */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 48rpx !important;
+  border: 4rpx solid #f08c00 !important;
+  box-shadow: 0 6rpx 0 #e8590c !important;
+  transition: all 0.15s ease;
+}
+
+.btn-primary:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 3rpx 0 #e8590c !important;
+}
+
+/* 软萌描边次按钮 */
+.btn-secondary {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  color: #f08c00 !important;
+  border: 3rpx solid #ffb366 !important;
+  border-radius: 48rpx !important;
+  box-shadow: 0 5rpx 0 rgba(240, 140, 0, 0.18) !important;
+}
+
+.btn-secondary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 3rpx 0 rgba(240, 140, 0, 0.18) !important;
+}
+
+/* 猫咪卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 36rpx;
+  border: 3rpx solid #ffe3c4;
+  box-shadow: 0 12rpx 36rpx rgba(240, 140, 0, 0.10);
+  padding: 40rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰性爪印光晕（模拟） */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -100rpx;
+  right: -100rpx;
+  width: 220rpx;
+  height: 220rpx;
+  background: radial-gradient(circle, rgba(255, 169, 77, 0.16) 0%, transparent 70%);
+  z-index: 0;
+}
+
+/* 圆润粗体标题 */
+.title {
+  font-size: 52rpx;
+  font-weight: 800;
+  color: #4a3b2f;
+  text-align: center;
+  margin-bottom: 20rpx;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  font-size: 22rpx;
+  color: #a87c5a;
+  text-align: center;
+  opacity: 0.95;
+  line-height: 1.8;
+  margin-top: 12rpx;
+}
+
+.subtitle text {
+  display: block;
+}
+
+.section-title {
+  font-size: 34rpx;
+  color: #f08c00;
+  font-weight: bold;
+  margin-top: 40rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: "🐾";
+  display: inline-block;
+  font-size: 26rpx;
+  margin-right: 12rpx;
+  transform: rotate(-12deg);
+}
+
+/* 辅助类 */
+.page-container {
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-40 { margin-top: 40rpx; }
+.mt-60 { margin-top: 60rpx; }
+
+/* 动画：软萌浮动 */
+@keyframes soft-float {
+  0% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-12rpx) rotate(6deg); }
+  100% { transform: translateY(0) rotate(-6deg); }
+}
+
+.anime-float {
+  animation: soft-float 4s ease-in-out infinite;
+}
+
+/* 背景漂浮装饰（猫猫/爪印/小鱼），各页面复用 */
+.float-deco {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.22;
+  animation: soft-float 7s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes deco-spin {
+  0% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-16rpx); }
+  100% { transform: rotate(-12deg) translateY(0); }
+}
+
+/* 阵营配色：灵珠 - 绿 / 魔丸 - 红 */
+.text-green { color: #2f9e44 !important; }
+.text-red { color: #e03131 !important; }

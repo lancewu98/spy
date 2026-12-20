@@ -1,0 +1,257 @@
+.room-header-ancient {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff !important;
+  border: 4rpx solid #ffe3c4;
+  padding: 30rpx !important;
+}
+
+.ancient-label {
+  font-size: 22rpx;
+  color: #a87c5a;
+  letter-spacing: 2rpx;
+}
+
+.room-id-text {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #4a3b2f;
+  letter-spacing: 6rpx;
+}
+
+.player-stat {
+  text-align: right;
+}
+
+.stat-now {
+  font-size: 44rpx;
+  color: #f08c00;
+  font-weight: bold;
+}
+
+.stat-max {
+  font-size: 26rpx;
+  color: #a87c5a;
+}
+
+.undercover-info {
+  background: #fff1dc;
+  color: #f08c00;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-top: 8rpx;
+  border: 1rpx solid rgba(240, 140, 0, 0.2);
+}
+
+/* 围坐一圈布局 */
+.tea-table-area {
+  position: relative;
+  background: #fff1dc;
+  border-radius: 40rpx;
+  padding: 60rpx 30rpx;
+  border: 2rpx solid #ffe3c4;
+}
+
+.table-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.table-decoration {
+  font-size: 80rpx;
+  opacity: 0.3;
+}
+
+.cushion-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40rpx;
+  z-index: 1;
+}
+
+.cushion-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-frame {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  padding: 6rpx;
+  background: #fff;
+  border: 4rpx solid #ffe3c4;
+}
+
+.occupied .avatar-frame {
+  border-color: #ffa94d;
+}
+
+.avatar-ancient {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.owner-tag-horizontal {
+  margin-bottom: 10rpx;
+  min-height: 34rpx;
+  background: #f08c00;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 800;
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+  border: 2rpx solid #fff;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.owner-tag-horizontal.placeholder {
+  visibility: hidden;
+}
+
+.empty-cushion {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 3rpx dashed #ffd8a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.cushion-num {
+  font-size: 32rpx;
+  color: #ffd8a8;
+}
+
+.cushion-name {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #4a3b2f;
+  max-width: 160rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cushion-name.waiting {
+  color: #ffd8a8;
+  font-style: italic;
+}
+
+/* 模式选择器 */
+.mode-selector {
+  padding: 24rpx 30rpx !important;
+  background: #fff !important;
+  border: 4rpx solid #ffe3c4;
+}
+
+.mode-switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.mode-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.mode-name {
+  font-size: 30rpx;
+  color: #4a3b2f;
+  font-weight: bold;
+}
+
+.mode-desc {
+  font-size: 22rpx;
+  color: #a87c5a;
+  margin-top: 4rpx;
+}
+
+.switch-box {
+  width: 100rpx;
+  height: 50rpx;
+  background: #ffd8a8;
+  border-radius: 25rpx;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.switch-box.checked {
+  background: #f08c00;
+}
+
+.switch-handle {
+  width: 40rpx;
+  height: 40rpx;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 5rpx;
+  left: 5rpx;
+  transition: all 0.3s;
+}
+
+.checked .switch-handle {
+  left: 55rpx;
+}
+
+.invite-btn,
+.start-btn-ancient {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.mt-40 { margin-top: 40rpx; }
+.mt-20 { margin-top: 20rpx; }
+
+/* 猫咪元素 */
+.room-header-ancient {
+  overflow: visible;
+}
+
+.paw-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120"><g fill="%23ffa94d" opacity="0.07"><ellipse cx="60" cy="80" rx="20" ry="16"/><circle cx="40" cy="52" r="9"/><circle cx="55" cy="43" r="9"/><circle cx="72" cy="43" r="9"/><circle cx="87" cy="52" r="9"/></g></svg>');
+}
+
+.cat-ear {
+  position: absolute;
+  top: -30rpx;
+  width: 0;
+  height: 0;
+  border-left: 32rpx solid transparent;
+  border-right: 32rpx solid transparent;
+  border-bottom: 52rpx solid #ffa94d;
+  z-index: 1;
+}
+
+.cat-ear-left { left: 70rpx; transform: rotate(-10deg); }
+.cat-ear-right { right: 70rpx; transform: rotate(10deg); }
+
+.btn-icon {
+  margin-right: 10rpx;
+}
+
+/* 背景漂浮装饰定位 */
+.room-deco-1 { top: 16%; left: 8%; font-size: 60rpx; animation-duration: 6.5s; }
+.room-deco-2 { top: 34%; right: 10%; font-size: 46rpx; animation-duration: 8s; animation-delay: 0.8s; }
+.room-deco-3 { bottom: 20%; left: 12%; font-size: 54rpx; animation-duration: 7s; animation-delay: 1.4s; }
+.room-deco-4 { top: 56%; right: 6%; font-size: 42rpx; animation-duration: 9s; animation-delay: 0.4s; }

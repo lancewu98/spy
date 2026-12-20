@@ -1,0 +1,143 @@
+.result-card {
+  padding: 60rpx 40rpx;
+  background: #fff !important;
+  border: 4rpx solid #ffe3c4 !important;
+}
+
+.winner-announcement {
+  text-align: center;
+  margin: 40rpx 0 60rpx;
+  background: #fff1dc;
+  padding: 40rpx;
+  border-radius: 24rpx;
+  border: 2rpx solid #ffe3c4;
+}
+
+.winner-announcement .label {
+  font-size: 24rpx;
+  color: #f08c00;
+  text-transform: uppercase;
+  margin-bottom: 10rpx;
+  letter-spacing: 4rpx;
+}
+
+.winner-announcement .winner-name {
+  font-size: 56rpx;
+  font-weight: bold;
+  letter-spacing: 8rpx;
+}
+
+.player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.list-item {
+  background: #fff;
+  padding: 24rpx 30rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  border: 2rpx solid #ffe3c4;
+}
+
+.player-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ffe3c4;
+  margin-right: 20rpx;
+}
+
+.player-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.player-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #4a3b2f;
+}
+
+.player-detail {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.player-role {
+  font-size: 24rpx;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.player-word {
+  font-size: 24rpx;
+  color: #a87c5a;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.status-tag.dead,
+.status-tag.alive {
+  background: #fff1dc;
+  color: #f08c00;
+  border: 1rpx solid rgba(240, 140, 0, 0.2);
+}
+
+.action-group {
+  margin-top: 60rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.action-group button {
+  width: 100% !important;
+  height: 100rpx !important;
+  line-height: 100rpx !important;
+}
+
+.waiting-message {
+  text-align: center;
+  font-size: 28rpx;
+  color: #a87c5a;
+  font-style: italic;
+  padding: 30rpx 0;
+  background: #fff1dc;
+  border-radius: 16rpx;
+  border: 2rpx solid #ffe3c4;
+}
+
+/* 猫咪元素 */
+.paw-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120"><g fill="%23ffa94d" opacity="0.07"><ellipse cx="60" cy="80" rx="20" ry="16"/><circle cx="40" cy="52" r="9"/><circle cx="55" cy="43" r="9"/><circle cx="72" cy="43" r="9"/><circle cx="87" cy="52" r="9"/></g></svg>');
+}
+
+.winner-cat {
+  display: block;
+  font-size: 96rpx;
+  line-height: 1.1;
+  margin-bottom: 10rpx;
+  animation: soft-float 3s ease-in-out infinite;
+}
+
+/* 背景漂浮装饰定位 */
+.result-deco-1 { top: 12%; left: 10%; font-size: 56rpx; animation-duration: 6s; }
+.result-deco-2 { top: 30%; right: 8%; font-size: 60rpx; animation-duration: 7.5s; animation-delay: 0.7s; }
+.result-deco-3 { bottom: 24%; left: 8%; font-size: 48rpx; animation-duration: 8s; animation-delay: 1.3s; }
+.result-deco-4 { top: 58%; right: 10%; font-size: 40rpx; animation-duration: 9s; animation-delay: 0.4s; }

@@ -1,0 +1,89 @@
+<view class="page-container flex-center">
+  <view class="ancient-bg-overlay">
+    <view class="float-deco index-deco-1">🐱</view>
+    <view class="float-deco index-deco-2">🐾</view>
+    <view class="float-deco index-deco-3">😺</view>
+    <view class="float-deco index-deco-4">🐟</view>
+    <view class="float-deco index-deco-5">🐾</view>
+  </view>
+  
+  <view class="card main-card">
+    <view class="user-profile-header" bindtap="onChangeProfile">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}"></image>
+      <view class="user-info">
+        <text class="user-nickname">{{userInfo.nickName}}</text>
+        <text class="user-edit-hint">点击更换微信头像和昵称 ✎</text>
+      </view>
+    </view>
+
+    <view class="brush-title-area">
+      <view class="title-brush">谁是<text class="evil-text">坏坏</text>🐱</view>
+      <view class="subtitle">
+        <text>谁是卧底游戏猫咪版，分为灵珠和魔丸两个阵营</text>
+        <text>灵珠努力分辨谁是魔丸，将其揪出</text>
+        <text>魔丸好好隐藏自己，苟到最后吧</text>
+      </view>
+    </view>
+
+    <view class="button-group mt-60">
+      <button
+        wx:if="{{resumeRoomId}}"
+        class="btn-secondary"
+        style="margin-bottom: 24rpx;"
+        bindtap="onResumeRoom"
+      >
+        <text class="btn-icon">🐱</text> 返回上一局（{{resumeRoomId}}）
+      </button>
+      <picker bindchange="onPlayerCountChange" value="{{playerCountIndex}}" range="{{playerCountRange}}">
+        <button class="btn-primary create-btn">
+          <text class="btn-icon">🐾</text> 开启新局
+        </button>
+      </picker>
+
+      <view class="divider">
+        <text class="divider-text">寻找猫友</text>
+      </view>
+
+      <view class="join-section">
+        <input 
+          class="ancient-input" 
+          placeholder="请输入四位房间号" 
+          maxlength="4" 
+          type="number"
+          bindinput="onInputRoomId"
+          value="{{inputRoomId}}"
+        />
+        <button class="btn-secondary join-btn" bindtap="onJoinById">进入房间</button>
+      </view>
+    </view>
+    
+    <view class="footer-tip mt-60">🐾 喵喵相聚 · 欢乐一局 🐾</view>
+  </view>
+
+  <!-- 个人资料设置弹窗：更换微信头像与昵称 -->
+  <view class="profile-modal" wx:if="{{showProfileModal}}">
+    <view class="modal-mask" bindtap="onCloseProfileModal"></view>
+    <view class="modal-content anime-slide-up">
+      <view class="modal-header">
+        <text>头像与昵称</text>
+        <view class="close-btn" bindtap="onCloseProfileModal">×</view>
+      </view>
+
+      <view class="modal-body">
+        <button class="avatar-wrapper" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image class="avatar-preview" src="{{editAvatarUrl || defaultAvatar}}"></image>
+          <view class="avatar-hint">点击更换头像</view>
+        </button>
+
+        <view class="input-section">
+          <text class="input-label">昵称</text>
+          <input type="nickname" class="nickname-input" placeholder="请输入昵称" bindblur="onNicknameBlur" bindinput="onNicknameInput" value="{{editNickName}}" />
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn-primary full-width" bindtap="onSaveProfile">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,228 @@
+<view class="page-container">
+  <!-- 卡通猫咪背景元素 -->
+  <view class="cat-bg">
+    <view class="bg-blob bg-blob-1"></view>
+    <view class="bg-blob bg-blob-2"></view>
+    <view class="bg-paw bg-paw-1"></view>
+    <view class="bg-paw bg-paw-2"></view>
+    <view class="bg-paw bg-paw-3"></view>
+    <view class="bg-paw bg-paw-4"></view>
+    <text class="bg-fish bg-fish-1">🐟</text>
+    <text class="bg-fish bg-fish-2">🐠</text>
+    <text class="bg-cat bg-cat-1">🐱</text>
+    <text class="bg-cat bg-cat-2">😺</text>
+  </view>
+
+  <view class="game-card-ancient card {{phase}} anime-fade-in">
+    <!-- 猫咪耳朵 -->
+    <view class="cat-ear cat-ear-left"></view>
+    <view class="cat-ear cat-ear-right"></view>
+
+    <view class="game-header-ancient">
+      <view class="phase-name-ancient">
+        <text class="phase-cat">🐱</text>
+        <text>{{phase === 'describe' ? '发言轮' : (phase === 'voting_ready' ? '准备投票' : (phase === 'voting' ? '投票' : '揭晓'))}}</text>
+      </view>
+      <view class="alive-stat-ancient">
+        <text class="alive-paw">🐾</text>
+        <text>活跃 <text class="alive-count">{{aliveCount}}</text></text>
+      </view>
+    </view>
+
+    <!-- 发言阶段 (包含检视密词) -->
+    <view wx:if="{{phase === 'describe'}}" class="phase-section-ancient anime-slide-up">
+      <!-- 检视密词部分 -->
+      <view class="section-title">密词卡片</view>
+      <view class="scroll-container {{showWord ? 'is-open' : ''}}" bindtap="onToggleWord">
+        <view class="scroll-paper">
+          <text class="paper-watermark">🐾</text>
+          <view class="scroll-content">
+            <view wx:if="{{showWord}}" class="word-reveal-group">
+              <text class="word-ancient">{{word}}</text>
+              <view wx:if="{{revealRole}}" class="role-reveal-badge {{selfRole === 'spy' ? 'is-spy' : 'is-loyalist'}}">
+                身份：{{selfRole === 'spy' ? '魔丸' : '灵珠'}}
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="scroll-rod rod-left"></view>
+        <view class="scroll-rod rod-right"></view>
+      </view>
+
+      <!-- 发言顺序部分 -->
+      <view wx:if="{{tieDescribeHint}}" class="briefing-box-ancient tie-hint-box mb-20">
+        <view class="briefing-title">—— 平票 ——</view>
+        <view class="rule-item-ancient">{{tieDescribeHint}}</view>
+      </view>
+
+      <view class="section-title mt-40">发言顺序</view>
+      <view class="briefing-box-ancient mb-40">
+        <view class="briefing-title">—— 依次发言 ——</view>
+        <view class="speaking-list">
+          <block wx:for="{{speakingPlayers}}" wx:key="userId">
+            <view class="speaking-item {{item.userId === selfId ? 'is-self' : ''}}">
+              <view class="speaking-num">{{index + 1}}</view>
+              <image class="speaking-avatar" src="{{item.avatarUrl}}" />
+              <text class="speaking-name">{{item.nickName}}</text>
+              <text wx:if="{{item.userId === selfId}}" class="self-tag">(我)</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="briefing-box-ancient">
+        <view class="briefing-title">—— 发言规则 ——</view>
+        <view class="rule-item-ancient">· 看完卡片后请按序口头描述</view>
+        <view class="rule-item-ancient">· 别直接说出词语本身</view>
+        <view class="rule-item-ancient">· 各执一词，谨慎分辨</view>
+      </view>
+
+      <view class="action-row-ancient mt-60">
+        <button wx:if="{{!isTieBreaker}}" class="btn-secondary small-btn" bindtap="onChangeWords">换词</button>
+        <block wx:if="{{isOwner && !isTieBreaker}}">
+          <button class="btn-primary flex-1 mr-10" bindtap="onReadyToVote">讨论</button>
+          <button class="btn-primary flex-1" bindtap="onStartVote">投票</button>
+        </block>
+        <button
+          wx:if="{{isOwner && isTieBreaker}}"
+          class="btn-primary flex-1"
+          bindtap="onStartVote"
+        >发言结束，进入平票再投</button>
+        <view wx:if="{{!isOwner}}" class="waiting-hint-ancient flex-1">
+          {{isTieBreaker ? '等待猫王进入平票再投...' : '等待猫王开启讨论/投票...'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 准备投票阶段 -->
+    <view wx:if="{{phase === 'voting_ready'}}" class="phase-section-ancient">
+      <view class="section-title">讨论结束</view>
+      <view class="briefing-box-ancient">
+        <view class="briefing-title">—— 讨论 ——</view>
+        <view class="countdown-area {{countdownTotal < 60 ? 'critical' : ''}}" wx:if="{{showCountdown}}">
+          <view class="countdown-label">讨论倒计时</view>
+          <view class="countdown-time">{{countdownText}}</view>
+        </view>
+        <view class="rule-item-ancient">讨论结束，由猫王决定开始投票</view>
+      </view>
+      <button wx:if="{{isOwner}}" class="btn-primary mt-60 full-width-btn" bindtap="onStartVote">
+        开始投票
+      </button>
+      <view wx:else class="waiting-hint-ancient mt-40">等待猫王开始投票...</view>
+    </view>
+
+    <!-- 投票阶段 -->
+    <view wx:if="{{phase === 'voting'}}" class="phase-section-ancient">
+      <view class="section-title">{{isTieBreaker ? '平票再投：选出其一' : '投票找出魔丸'}}</view>
+
+      <view class="briefing-box-ancient mb-20" wx:if="{{isTieBreaker}}">
+        <view class="rule-item-ancient text-center">仅非候选人可投票；请在下方平票候选人中选择一人</view>
+      </view>
+
+      <view wx:if="{{isTieCandidate}}" class="briefing-box-ancient mt-20">
+        <view class="rule-item-ancient text-center">你是平票候选人之一，请等待其他玩家完成投票</view>
+      </view>
+
+      <block wx:else>
+        <scroll-view scroll-y class="target-grid-ancient">
+          <block wx:for="{{voteTargets}}" wx:key="id">
+            <view class="player-card-ancient {{myVoteTargetId === item.id ? 'selected pulse-border' : ''}} {{hasVoted ? 'locked' : ''}}" bindtap="onSelectVote" data-id="{{item.id}}">
+              <view class="whisker whisker-left"></view>
+              <view class="whisker whisker-right"></view>
+              <image class="player-avatar-ancient" src="{{item.avatarUrl}}" />
+              <text class="player-name-ancient">{{item.nickName}}</text>
+              <view class="vote-seal-anime" wx:if="{{myVoteTargetId === item.id}}">
+                <view class="seal-inner">
+                  <text class="seal-paw">🐾</text>
+                  <text>{{hasVoted ? '已投' : '投票'}}</text>
+                </view>
+              </view>
+              <view class="candidate-tag" wx:if="{{isTieBreaker}}">候选人</view>
+            </view>
+          </block>
+        </scroll-view>
+
+        <button wx:if="{{!hasVoted}}" class="btn-primary mt-40" bindtap="onSubmitVote">
+          确认投票
+        </button>
+        <view wx:else class="waiting-hint-ancient mt-40">
+          <text class="vote-locked-text">已投票，静待结果揭晓...</text>
+          <view class="vote-locked-row">
+            <button class="btn-secondary vote-cancel-btn" bindtap="onCancelVote">
+              撤销投票
+            </button>
+          </view>
+        </view>
+      </block>
+
+      <view wx:if="{{voteCountdownText}}" class="vote-timeout-hint">
+        距自动结算：{{voteCountdownText}}
+      </view>
+
+      <view class="vote-missing-box-ancient mt-20">
+        <view class="vote-missing-title">未完成投票</view>
+        <block wx:if="{{!missingVotePlayers || missingVotePlayers.length === 0}}">
+          <view class="vote-missing-done">所有玩家已完成投票</view>
+        </block>
+        <block wx:else>
+          <view class="vote-missing-sub">还差以下玩家：</view>
+          <view class="vote-missing-list">
+            <block wx:for="{{missingVotePlayers}}" wx:key="id">
+              <view class="vote-missing-item">
+                · {{item.nickName}}<text wx:if="{{!item.online}}" class="vote-offline-tag">（离线）</text>
+              </view>
+            </block>
+          </view>
+          <view wx:if="{{offlineMissingCount > 0}}" class="vote-offline-hint">
+            {{offlineMissingCount}} 名未投票玩家已离线
+          </view>
+        </block>
+      </view>
+
+      <!-- 猫王兜底：有玩家掉线未投票时可提前结束，避免整局卡死 -->
+      <button
+        wx:if="{{isOwner && missingVotePlayers && missingVotePlayers.length > 0}}"
+        class="btn-secondary mt-20 full-width-btn"
+        bindtap="onForceFinishVote"
+      >
+        结束投票（跳过未投票）
+      </button>
+    </view>
+
+    <!-- 揭晓阶段 -->
+    <view wx:if="{{phase === 'reveal'}}" class="phase-section-ancient">
+      <view class="section-title">投票结果</view>
+
+      <!-- 正常有人出局的情况 -->
+      <view wx:if="{{votedPlayer && !votedPlayer.isTie}}" class="reveal-box-ancient {{votedPlayer.role === 'spy' ? 'undercover-found' : 'civilian-gone'}}">
+        <text class="reveal-cat">{{votedPlayer.role === 'spy' ? '😼' : '😿'}}</text>
+        <view class="voted-name-ancient">{{votedPlayer.nickName}}</view>
+        <view class="voted-role-ancient">
+          【 {{votedPlayer.role === 'spy' ? '确认：魔丸出局' : '遗憾：误判灵珠'}} 】
+        </view>
+        <view class="vote-stat-ancient">获 {{votedPlayer.votes}} 票</view>
+      </view>
+
+      <!-- 超时且无人投票：无人出局，由猫王继续下一局 -->
+      <view wx:if="{{!votedPlayer}}" class="reveal-box-ancient civilian-gone">
+        <text class="reveal-cat">🙀</text>
+        <view class="voted-name-ancient">无人出局</view>
+        <view class="voted-role-ancient">
+          本轮无人投票，未产生淘汰
+        </view>
+      </view>
+
+      <button wx:if="{{isOwner}}" class="btn-secondary mt-60 full-width-btn" bindtap="onNextRound">
+        继续下一局
+      </button>
+      <view wx:else class="waiting-hint-ancient mt-40">等待猫王开启后续...</view>
+    </view>
+
+    <!-- 公共底部 -->
+    <view class="game-footer-ancient">
+      <text class="footer-paw">🐾</text>
+      <text>活跃猫咪 {{aliveCount}} 只</text>
+      <text class="footer-paw">🐾</text>
+    </view>
+  </view>
+</view>

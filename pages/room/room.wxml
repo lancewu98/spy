@@ -1,0 +1,80 @@
+<view class="page-container">
+  <view class="paw-bg">
+    <view class="float-deco room-deco-1">🐱</view>
+    <view class="float-deco room-deco-2">🐾</view>
+    <view class="float-deco room-deco-3">😽</view>
+    <view class="float-deco room-deco-4">🐟</view>
+  </view>
+  <view class="room-header-ancient card">
+    <view class="cat-ear cat-ear-left"></view>
+    <view class="cat-ear cat-ear-right"></view>
+    <view class="header-left">
+      <view class="ancient-label">🐾 房号</view>
+      <view class="room-id-text">{{roomId}}</view>
+    </view>
+    <view class="header-right">
+      <view class="player-stat">
+        <text class="stat-now">{{players.length}}</text>
+        <text class="stat-max">/{{maxPlayers}} 人</text>
+      </view>
+      <view class="undercover-info">
+      <text>寻找 {{undercoverCount}} 魔丸 😼</text>
+    </view>
+  </view>
+</view>
+
+<view class="mode-selector card mt-20" wx:if="{{isOwner}}">
+  <view class="section-title" style="margin-top:0;">游戏设置</view>
+  <view class="mode-switch-row" bindtap="onToggleRevealMode">
+    <view class="mode-label">
+      <text class="mode-name">{{revealRole ? '明牌模式' : '暗牌模式'}}</text>
+      <text class="mode-desc">{{revealRole ? '（出词时，身份立现）' : '（出词时，隐藏身份）'}}</text>
+    </view>
+    <view class="switch-box {{revealRole ? 'checked' : ''}}">
+      <view class="switch-handle"></view>
+    </view>
+  </view>
+</view>
+
+  <view class="tea-table-area mt-40">
+    <view class="table-center">
+      <view class="table-decoration">🐱</view>
+    </view>
+    <view class="cushion-grid">
+      <block wx:for="{{seats}}" wx:key="index">
+        <view class="cushion-item {{item.player ? 'occupied' : 'empty'}}">
+          <block wx:if="{{item.player}}">
+            <view class="owner-tag-horizontal {{item.player.isOwner ? '' : 'placeholder'}}">
+              {{item.player.isOwner ? '猫王' : '占位'}}
+            </view>
+            <view class="avatar-frame">
+              <image class="avatar-ancient" src="{{item.player.avatarUrl}}" />
+            </view>
+            <view class="cushion-name">{{item.player.nickName}}</view>
+          </block>
+          <block wx:else>
+            <view class="owner-tag-horizontal placeholder">空位</view>
+            <view class="empty-cushion">
+              <text class="cushion-num">{{index + 1}}</text>
+            </view>
+            <view class="cushion-name waiting">等待加入</view>
+          </block>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="action-group-ancient mt-40">
+    <button class="btn-primary invite-btn" open-type="share">
+      <text class="btn-icon">📨</text> 邀请咪友
+    </button>
+    <view class="status-btns mt-20">
+      <button class="btn-primary start-btn-ancient" wx:if="{{isOwner}}" bindtap="onStartGame">
+        <text class="btn-icon">🎮</text> 开始游戏
+      </button>
+      <view class="waiting-hint-ancient" wx:else>
+        已准备，等猫王开始...
+      </view>
+    </view>
+  </view>
+</view>

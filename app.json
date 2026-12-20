@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/room/room",
+    "pages/game/game",
+    "pages/result/result"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "navigationBarTitleText": "谁是坏坏",
+    "navigationBarBackgroundColor": "#f08c00",
+    "navigationBarTextStyle": "white",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#fff7ea"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
